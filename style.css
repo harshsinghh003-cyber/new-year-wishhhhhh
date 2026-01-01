@@ -1,0 +1,310 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 10%, #0f1724 0%, #020617 40%, #000000 100%);
+  background-color: #01021a;
+  overflow-y: auto;
+  color: #e6f0ff;
+}
+
+/* INTRO */
+.intro {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: introZoom 2s ease forwards;
+}
+
+.intro-text {
+  font-size: 2.5rem;
+  opacity: 0;
+  animation: fadeIn 2s ease forwards;
+}
+
+/* Animated entrance: 720° rotation then pop/glow */
+.intro-text {
+  transform-origin: center;
+}
+
+.intro-text.animate-rotate {
+  animation: rotate720 1s cubic-bezier(.4,0,.2,1) forwards;
+}
+
+.intro-text.animate-pop {
+  animation: pop 0.8s ease forwards;
+}
+
+@keyframes rotate720 {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(720deg); }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); text-shadow: none; }
+  40% { transform: scale(1.15); text-shadow: 0 0 30px rgba(230,240,255,0.95); }
+  100% { transform: scale(1); }
+}
+
+.tap {
+  margin-top: 20px;
+  opacity: 0.7;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes introZoom {
+  to { background: transparent; }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  50% { opacity: 0.3; }
+}
+
+/* MAIN */
+.hidden {
+  display: none;
+}
+
+#main {
+  min-height: 100vh;
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Name */
+.name {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+/* Timeline */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 10px;
+}
+
+.card {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(15px);
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.card.show {
+  animation: zoomPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.card.show-bounce {
+  animation: bounceRotate 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.card.show-fade {
+  animation: fadeZoom 0.8s ease forwards;
+}
+
+.card.show-pulse {
+  animation: pulseZoom 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Final Message Card */
+.card-final {
+  grid-column: 1 / -1;
+  max-width: 600px;
+  padding: 40px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(120,170,255,0.1) 100%);
+  border: 2px solid rgba(120,170,255,0.3);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.card-final p {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ff69b4;
+  text-shadow: 0 0 20px rgba(255,105,180,0.6), 0 0 40px rgba(120,170,255,0.4);
+  line-height: 1.6;
+}
+
+@keyframes zoomPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotateZ(-15deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateZ(0deg);
+  }
+}
+
+@keyframes bounceRotate {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotateZ(45deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15) rotateZ(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotateZ(0deg);
+  }
+}
+
+@keyframes fadeZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 10px;
+}
+
+/* subtle neon for names */
+.name {
+  color: #e6f0ff;
+  text-shadow: 0 0 12px rgba(120,170,255,0.12), 0 6px 18px rgba(0,0,0,0.6);
+}
+
+/* Hint */
+.hint {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* Hearts */
+.hearts span {
+  position: absolute;
+  bottom: -10px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+
+/* FIREWORKS */
+#fireworks span {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+  from {
+    transform: translate(0,0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--x), var(--y)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* tweak fireworks to feel cooler */
+#fireworks span {
+  filter: drop-shadow(0 0 6px rgba(120,150,255,0.6));
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 600px) {
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 8px;
+  }
+
+  .card {
+    padding: 14px;
+    border-radius: 14px;
+    transform: none !important;
+    font-size: 0.95rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  }
+
+  .card img {
+    border-radius: 12px;
+    margin-bottom: 8px;
+  }
+
+  .card-final {
+    grid-column: auto;
+    max-width: 100%;
+    padding: 24px;
+  }
+
+  .card-final p {
+    font-size: 1.4rem;
+    line-height: 1.4;
+  }
+
+  .name { font-size: 1.6rem; }
+}
+
+@media (min-width: 601px) and (max-width: 1000px) {
+  .timeline { grid-template-columns: repeat(2, 1fr); }
+  .card { padding: 18px; }
+  .card-final { max-width: 720px; }
+}
